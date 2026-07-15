@@ -16,6 +16,8 @@ SOURCE_FILES = \
 	board/startup.c \
 	app/main.c \
 	app/uart.c \
+	app/periodic_task.c \
+	app/queue_demo.c \
 	$(KERNEL_DIR)/tasks.c \
 	$(KERNEL_DIR)/list.c \
 	$(KERNEL_DIR)/queue.c \

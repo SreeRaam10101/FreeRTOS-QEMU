@@ -2,16 +2,8 @@
 #include "FreeRTOS.h"
 #include "task.h"
 #include "uart.h"
-
-static void hello_task( void *pvParameters )
-{
-    ( void ) pvParameters;
-    for ( ;; )
-    {
-        uart_puts( "FreeRTOS: hello_task alive\n" );
-        vTaskDelay( pdMS_TO_TICKS( 500 ) );
-    }
-}
+#include "periodic_task.h"
+#include "queue_demo.h"
 
 void vApplicationMallocFailedHook( void )
 {
@@ -41,7 +33,8 @@ int main( void )
     uart_init();
     uart_puts( "FreeRTOS: boot OK\n" );
 
-    xTaskCreate( hello_task, "Hello", configMINIMAL_STACK_SIZE, NULL, tskIDLE_PRIORITY + 1, NULL );
+    periodic_task_start();
+    queue_demo_start();
 
     vTaskStartScheduler();
 
