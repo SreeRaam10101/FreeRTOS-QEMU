@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi qemu-system-arm
+
+      # Ubuntu's gcc-arm-none-eabi package bundles newlib, unlike the local
+      # macOS dev setup (Homebrew's arm-none-eabi-gcc is --without-headers,
+      # see CLAUDE.md) -- CROSS=arm-none-eabi- overrides the Makefile's
+      # hardcoded local toolchain path via GNU Make's command-line-variable
+      # precedence, no Makefile changes needed.
+      - name: Build
+        run: |
+          make clean
+          make CROSS=arm-none-eabi-
+
+      - name: Run test
+        run: ./tests/m1_test.sh
