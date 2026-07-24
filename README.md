@@ -30,7 +30,4 @@ default Homebrew one on macOS won't work, and where to get one that does.
 
 ## Docs
 
-- `docs/superpowers/specs/` — the design spec (includes a correction made after checking QEMU's
-  actual source for what's really modeled on this board)
-- `docs/superpowers/plans/` — the implementation plan
 - `CLAUDE.md` — project status, toolchain provenance, relationship to the sibling project

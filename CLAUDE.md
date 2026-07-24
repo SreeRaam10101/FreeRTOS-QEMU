@@ -6,8 +6,9 @@
 > to learn every line; this one proves the same board/toolchain workflow
 > against a real, vendored, production-grade kernel (`FreeRTOS-Kernel` git
 > submodule) instead.
-> Spec: `docs/superpowers/specs/2026-07-13-freertos-qemu-design.md`.
-> Plan: `docs/superpowers/plans/2026-07-14-freertos-qemu-bootstrap.md`.
+> `docs/superpowers/` (spec + plan) is gitignored and not tracked in this repo;
+> keep working design/plan docs there locally as before, they just won't be
+> committed.
 
 ## Status
 
